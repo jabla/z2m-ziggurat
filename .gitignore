@@ -1,0 +1,5 @@
+target
+/node_modules
+/dist
+/ha-app/z2m-ziggurat.mjs
+*.wasm

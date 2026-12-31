@@ -1,0 +1,18 @@
+configuration:
+  serial:
+    name: Zigbee radio
+    description: Needs OpenThread RCP firmware. Choose a stick or enter the address of a radio in your network.
+    fields:
+      stick:
+        name: Stick
+      network:
+        name: Radio in the network
+        description: For example tcp://192.0.2.1:6638. With an address here the stick is not used.
+  mqtt:
+    name: MQTT broker
+    description: Leave this empty if you use the Mosquitto broker app.
+  data_path:
+    name: Data folder
+    description: The default is the folder of the official Zigbee2MQTT app.
+network:
+  8099/tcp: Web interface without Home Assistant

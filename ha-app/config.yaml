@@ -1,0 +1,50 @@
+# Changed copy of https://github.com/zigbee2mqtt/hassio-zigbee2mqtt/blob/master/zigbee2mqtt/config.json (Apache-2.0)
+name: Zigbee2MQTT with Ziggurat
+version: "0.1.0"
+slug: zigbee2mqtt_ziggurat
+description: Zigbee2MQTT with an open Zigbee stack for OpenThread radios
+url: https://github.com/jabla/z2m-ziggurat
+image: ghcr.io/jabla/z2m-ziggurat-ha-app
+stage: experimental
+arch:
+  - aarch64
+  - amd64
+uart: true
+udev: true
+services:
+  - mqtt:need
+hassio_api: true
+init: false
+ingress: true
+timeout: 30
+panel_icon: mdi:zigbee
+map:
+  - type: share
+    read_only: false
+  - type: homeassistant_config
+    read_only: false
+    path: /config
+  - type: app_config
+    read_only: false
+    path: /addon_config
+  - type: ssl
+    read_only: true
+ports:
+  8099/tcp: null
+options:
+  serial: {}
+  mqtt: {}
+  data_path: /config/zigbee2mqtt
+schema:
+  serial:
+    stick: device(subsystem=tty)?
+    network: match(^tcp://.+:\d+$)?
+  mqtt:
+    server: str?
+    ca: str?
+    key: str?
+    cert: str?
+    user: str?
+    password: str?
+    base_topic: str?
+  data_path: str

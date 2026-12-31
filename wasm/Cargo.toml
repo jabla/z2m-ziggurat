@@ -1,0 +1,30 @@
+[package]
+name = "ziggurat-wasm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+description = "Ziggurat and its protocol server as a WebAssembly module that JavaScript drives"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ziggurat-driver = { git = "https://github.com/zigpy/ziggurat.git", rev = "b7a6a29ad9302656bb87799337292cdaabf49e76", default-features = false }
+ziggurat-phy = { git = "https://github.com/zigpy/ziggurat.git", rev = "b7a6a29ad9302656bb87799337292cdaabf49e76" }
+ziggurat-phy-spinel = { git = "https://github.com/zigpy/ziggurat.git", rev = "b7a6a29ad9302656bb87799337292cdaabf49e76", default-features = false }
+ziggurat-protocol = { git = "https://github.com/zigpy/ziggurat.git", rev = "b7a6a29ad9302656bb87799337292cdaabf49e76" }
+ziggurat-runtime = { git = "https://github.com/zigpy/ziggurat.git", rev = "b7a6a29ad9302656bb87799337292cdaabf49e76", default-features = false, features = ["std"] }
+
+embedded-io-async = "0.7"
+tracing = { version = "0.1", default-features = false }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+panic = "abort"
+strip = true
