@@ -19,6 +19,6 @@
         "rolldown": "1.6.0",
         "typescript": "^7.0.2",
         "vitest": "^4.1.12",
-        "zigbee-herdsman": "11.3.0"
+        "zigbee-herdsman": "11.4.2"
     }
 }
